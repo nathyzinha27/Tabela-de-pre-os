@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kerp Valores</title>
+    <style>
+        body {
+            background: #0d0d0f;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 32px;
+            font-weight: 800;
+            color: #246409;
+        }
+        .page {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .category-box {
+            background: linear-gradient(135deg, #022c43, #12c41b);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            transition: 0.3s;
+        }
+        .category-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+        .category-title {
+            font-size: 25px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 1px;
+            color: #000000;
+            margin-bottom: 10px;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+        .item:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .item span {
+            font-family: "Inter", Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: #f1fff1;
+            white-space: normal;
+            word-wrap: break-word;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 65%;
+            line-height: 1.3;
+        }
+        .item button {
+            background: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            color: #003300;
+            transition: 0.25s;
+            min-width: 110px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 230, 118, 0.4);
+        }
+        .cart-container {
+            position: fixed;
+            margin: 0 0 12px 0;
+            right: 20px;
+            text-align: center;
+            top: 20px;
+            width: 300px;
+            color: #00ff88;
+            font-weight: 900;
+            text-shadow: 0 0 6px rgba(0,255,140,0.25);
+            height: calc(100vh - 40px);
+            overflow-y: auto;
+            background: rgba(16, 16, 16, 0.7); /* Fundo transparente 70% */
+            border-left: 2px solid #00ff85;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        .cart-toggle-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #00ff88;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 230, 118, 0.4);
+            z-index: 1000;
+        }
+        #cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .cart-item {
+            background: #0f141a;
+            border: 1px solid rgba(0,255,150,0.25);
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 0 10px rgba(0,255,120,0.1);
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header span:first-child {
+            font-size: 14px;
+            font-weight: 600;
+            color: #eaffea;
+            max-width: 65%;
+            word-break: break-word;
+        }
+        .cart-header span:last-child {
+            background: #000000;
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: #f8f8f8;
+            font-weight: 900;
+            font-size: 14px;
+        }
+        #cart-total {
+            color: #ffe600 !important;
+            font-size: 22px;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(255,230,0,0.7);
+        }
+        #clearCart {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #ff3333;
+            color: #fff;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+        @media (max-width: 768px) {
+            .cart-container {
+                width: 90%;
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                height: auto;
+                max-height: 60%;
+                overflow-y: auto;
+            }
+            .cart-toggle-btn {
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Kerp Shop</h1>
+    <div class="page">
+        <div class="container">
+            <!-- FULL TUNING -->
+            <div class="category-box">
+                <div class="category-title"><p>FULL TUNING COMPLETO</p></div>
+                <div class="item"><span>Pacote completo</span><button onclick="addToCart('Pacote completo', 22000)">R$ 22.000</button></div>
+            </div>
+
+            <!-- STANCE -->
+            <div class="category-box">
+                <div class="category-title"><p>STANCE</p></div>
+                <div class="sub-title"><p>Altura e Cambagem</p></div>
+                <div class="item"><span>Ajuste Sem Parceria</span><button onclick="addToCart('Stance Sem Parceria', 25000)">R$ 25.000</button></div>
+                <div class="item"><span>Ajuste Com Parceria</span><button onclick="addToCart('Stance Com Parceria', 20000)">R$ 20.000</button></div>
+            </div>
+
+            <!-- MOTOR -->
+            <div class="category-box">
+                <div class="category-title"><p>MOTOR</p></div>
+                <div class="item"><span>Motor Level 1</span><button onclick="addToCart('Motor L1', 3000)">R$ 3.000</button></div>
+                <div class="item"><span>Motor Level 2</span><button onclick="addToCart('Motor L2', 3500)">R$ 3.500</button></div>
+                <div class="item"><span>Motor Level 3</span><button onclick="addToCart('Motor L3', 4500)">R$ 4.500</button></div>
+                <div class="item"><span>Motor Level 4</span><button onclick="addToCart('Motor L4', 5000)">R$ 5.000</button></div>
+                <div class="item"><span>Motor Level 5</span><button onclick="addToCart('Motor L5', 6000)">R$ 6.000</button></div>
+            </div>
+
+            <!-- BLINDAGEM -->
+            <div class="category-box">
+                <div class="category-title"><p>BLINDAGEM</p></div>
+                <div class="item"><span>Blindagem Level 1</span><button onclick="addToCart('Blindagem L1', 6000)">R$ 6.000</button></div>
+                <div class="item"><span>Blindagem Level 2</span><button onclick="addToCart('Blindagem L2', 11000)">R$ 11.000</button></div>
+                <div class="item"><span>Blindagem Level 3</span><button onclick="addToCart('Blindagem L3', 16000)">R$ 16.000</button></div>
+                <div class="item"><span>Blindagem Level 4</span><button onclick="addToCart('Blindagem L4', 22000)">R$ 22.000</button></div>
+                <div class="item"><span>Blindagem Level 5</span><button onclick="addToCart('Blindagem L5', 27000)">R$ 27.000</button></div>
+            </div>
+
+            <!-- REPAROS DENTRO DA MECÂNICA -->
+            <div class="category-box">
+                <div class="category-title"><p>REPAROS DENTRO DA MECÂNICA</p></div>
+                <div class="sub-title"><p>KIT BÁSICO - Somente Motor</p></div>
+                <div class="item"><span>(Sem Parceria)</span><button onclick="addToCart('Kit Básico Motor SP', 850)">R$ 850</button></div>
+                <div class="item"><span>(Com Parceria)</span><button onclick="addToCart('Kit Básico Motor CP', 750)">R$ 750</button></div>
+
+                <div class="sub-title"><p>KIT AVANÇADO - Motor + Lataria</p></div>
+                <div class="item"><span><p><span style="color: rgb(0, 0, 0);">(Sem Parceria)</p></span><button onclick="addToCart('Kit Avançado SP', 4000)">R$ 4.000</button></div>
+                <div class="item"><span><p><span style="color: rgb(0, 0, 0);">(Com Parceria)</p></span><button onclick="addToCart('Kit Avançado CP', 3500)">R$ 3.500</button></div>
+
+                <div class="sub-title"><p>PNEUS</p></div>
+                <div class="item"><span>Por Unidade<p><span style="color: rgb(0, 0, 0);">(Sem Parceria)</p></span><button onclick="addToCart('Pneus SP', 800)">R$ 800</button></div>
+                <div class="item"><span>Por Unidade<p><span style="color: rgb(0, 0, 0);">(Com Parceria)</p></span><button onclick="addToCart('Pneus CP', 500)">R$ 500</button></div>
+            </div>
+
+            <!-- REPAROS FORA DA MECÂNICA -->
+            <div class="category-box">
+                <div class="category-title"><p>REPAROS FORA DA MECÂNICA</p></div>
+                <div class="sub-title"><p>KIT BÁSICO</p></div>
+                <div class="item"><span>Motor  <p><span style="color: rgb(0, 0, 0);">(Sem Parceria)</p></span><button onclick="addToCart('Reparo Fora Básico SP', 1500)">R$ 1.500</button></div>
+                <div class="item"><span>Motor  <p><span style="color: rgb(0, 0, 0);">(Com Parceria) </p></span><button onclick="addToCart('Reparo Fora Básico CP', 1000)">R$ 1.000</button></div>
+
+                <div class="sub-title"><p>KIT AVANÇADO</p></div>
+                <div class="item"><span>Motor + Lataria  <p><span style="color: rgb(0, 0, 0);">(Sem Parceria)</p></span><button onclick="addToCart('Reparo Fora Avançado SP', 1000)">R$ 1.000</button></div>
+                <div class="item"><span>Motor + Lataria <p><span style="color: rgb(0, 0, 0);">(Com Parceria)</p></span><button onclick="addToCart('Reparo Fora Avançado CP', 850)">R$ 850</button></div>
+
+                <div class="sub-title"><p>PNEUS</p></div>
+                <div class="item"><span>Por Unidade  <p><span style="color: rgb(0, 0, 0);">(Sem Parceria)</p></span><button onclick="addToCart('Reparo Fora Pneus SP', 1250)">R$ 1.250</button></div>
+                <div class="item"><span>Por Unidade <p><span style="color: rgb(0, 0, 0);">(Com Parceria)</p></span><button onclick="addToCart('Reparo Fora Pneus CP', 1000)">R$ 1.000</button></div>
+            </div>
+
+            <!-- VENDA DE ITENS -->
+            <div class="category-box">
+                <div class="category-title"><p>VENDA DE ITENS</p></div>
+                <div class="sub-title"><p>FERRAMENTAS</p></div>
+                <div class="item"><span>Chave Inglesa</span><button onclick="addToCart('Chave Inglesa', 1500)">R$ 1.500</button></div>
+                <div class="item"><span>KIT BÁSICO - Preço único </span><button onclick="addToCart('Kit Básico Venda', 1500)">R$ 1.500</button></div>
+
+                <div class="sub-title"><p>KIT AVANÇADO</p></div>
+                <div class="item"><span>(Sem Parceria)</span><button onclick="addToCart('Kit Avançado Venda SP', 3000)">R$ 3.000</button></div>
+                <div class="item"><span>(Com Parceria)</span><button onclick="addToCart('Kit Avançado Venda CP', 2500)">R$ 2.500</button></div>
+
+                <div class="sub-title"><p>PNEUS</p></div>
+                <div class="item"><span> Por Unidade  <p><span style="color: rgb(0, 0, 0);">(Sem Parceria)</p></span><button onclick="addToCart('Venda Pneus SP', 1000)">R$ 1.000</button></div>
+                <div class="item"><span> Por Unidade  <p><span style="color: rgb(0, 0, 0);">(Com Parceria)</p></span><button onclick="addToCart('Venda Pneus CP', 750)">R$ 750</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrinho -->
+    <div class="cart-container" id="cart">
+        <h2>Carrinho</h2>
+        <div id="cart-items"></div>
+        <h3>Total: R$ <span id="cart-total">0</span></h3>
+        <button id="clearCart" onclick="clearCart()">Limpar Carrinho</button>
+    </div>
+
+    <!-- Botão para abrir/fechar o carrinho -->
+    <button class="cart-toggle-btn" onclick="toggleCart()">🛒</button>
+
+    <script>
+        let cart = {}; // Inicializa o carrinho
+
+        // Função para abrir e fechar o carrinho
+        function toggleCart() {
+            const cartContainer = document.getElementById('cart');
+            if (cartContainer.style.transform === 'translateX(0%)') {
+                cartContainer.style.transform = 'translateX(100%)'; // Fecha o carrinho
+            } else {
+                cartContainer.style.transform = 'translateX(0%)'; // Abre o carrinho
+            }
+        }
+
+        // Função para adicionar itens ao carrinho
+        function addToCart(name, price) {
+            if (!cart[name]) {
+                cart[name] = { quantity: 1, price: price }; // Adiciona item se não existir
+            } else {
+                cart[name].quantity++; // Incrementa quantidade caso o item já exista
+            }
+            updateCartDisplay(); // Atualiza a exibição do carrinho
+        }
+
+        // Função para remover um item completamente
+        function removeItem(name) {
+            delete cart[name];
+            updateCartDisplay();
+        }
+
+        // Função para limpar o carrinho
+        function clearCart() {
+            cart = {}; // Limpa o carrinho
+            updateCartDisplay();
+        }
+
+        // Função para atualizar a exibição do carrinho
+        function updateCartDisplay() {
+            const div = document.getElementById('cart-items');
+            div.innerHTML = ""; // Limpa os itens atuais
+
+            let total = 0; // Totalizador de preço
+            for (const i in cart) {
+                const item = cart[i];
+                const subTotal = item.quantity * item.price;
+                total += subTotal;
+
+                const subTotalFormatted = subTotal.toLocaleString("pt-BR", { style: 'currency', currency: 'BRL' });
+                const itemElement = document.createElement("div");
+                itemElement.classList.add("cart-item");
+
+                itemElement.innerHTML = `
+                    <div class="cart-header">
+                        <span>${i}</span>
+                        <span>${subTotalFormatted}</span>
+                    </div>
+                    <div class="controls">
+                        <button onclick="removeOne('${i}')">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="addToCart('${i}', ${item.price})">+</button>
+                        <button class="btn-remove" onclick="removeItem('${i}')">Remover</button>
+                    </div>
+                `;
+                div.appendChild(itemElement);
+            }
+
+            document.getElementById("cart-total").innerText = total.toLocaleString("pt-BR", { style: 'currency', currency: 'BRL' });
+        }
+
+        // Função para diminuir a quantidade de um item
+        function removeOne(name) {
+            if (cart[name]) {
+                cart[name].quantity--;
+                if (cart[name].quantity <= 0) {
+                    delete cart[name];
+                }
+            }
+            updateCartDisplay();
+        }
+    </script>
+</body>
+</html>
